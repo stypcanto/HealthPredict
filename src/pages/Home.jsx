@@ -12,7 +12,7 @@ const Home = () => {
               HealthPredict Lab
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
-              Laboratorio digital de inteligencia artificial aplicada a la salud.
+              Laboratorio digital de inteligencia artificial aplicada a la salud 2025.
               <br />
               <span className="text-clinical-blue-600 font-medium">
                 Datos • Análisis • Modelos Predictivos
