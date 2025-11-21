@@ -46,7 +46,7 @@ Para usar el chatbot de OpenAI:
    npm run dev
    ```
 
-5. **Accede al chat en:** http://localhost:5173/chat
+5. **El chatbot aparecerá como un widget flotante** en la esquina inferior derecha de todas las páginas
 
 ## 📁 Estructura del Proyecto
 
@@ -68,6 +68,26 @@ src/
 - Chart.js
 - Express.js (Backend)
 - OpenAI API (Chatbot)
+
+## 🚀 Despliegue en Producción
+
+Para desplegar en producción, necesitas:
+
+1. **Desplegar el Backend** (servidor Express):
+   - Railway, Render, Heroku, o cualquier servicio Node.js
+   - Configura la variable de entorno `OPENAI_API_KEY`
+   - Obtén la URL de tu backend (ej: `https://tu-backend.railway.app`)
+
+2. **Desplegar el Frontend** (React):
+   - Netlify, Vercel, GitHub Pages, etc.
+   - Configura la variable de entorno `VITE_API_URL` con la URL completa de tu backend
+   - Ejemplo: `VITE_API_URL=https://tu-backend.railway.app/api/chat`
+
+3. **Verifica que funcione**:
+   - El widget del chat debe aparecer en la esquina inferior derecha
+   - Al enviar un mensaje, debe conectarse al backend
+
+📖 **Guía completa de despliegue:** Ver [DEPLOY.md](./DEPLOY.md)
 
 ## 📝 Licencia
 
