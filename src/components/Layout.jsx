@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState } from 'react'
+import ChatWidget from './ChatWidget'
 
 const Layout = ({ children }) => {
   const location = useLocation()
@@ -138,6 +139,9 @@ const Layout = ({ children }) => {
           </div>
         </div>
       </footer>
+
+      {/* Chat Widget - Siempre visible */}
+      <ChatWidget />
     </div>
   )
 }
