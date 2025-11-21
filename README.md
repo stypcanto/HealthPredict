@@ -71,7 +71,19 @@ src/
 
 ## 🚀 Despliegue en Producción
 
-Para desplegar en producción, necesitas:
+### Opción 1: Vercel (Recomendado - Todo en uno) ⭐
+
+**La forma más simple**: Despliega todo en Vercel sin necesidad de backend separado.
+
+1. Conecta tu repositorio a Vercel
+2. Agrega la variable de entorno `OPENAI_API_KEY` en Vercel
+3. ¡Listo! Vercel maneja automáticamente el frontend y las funciones serverless
+
+📖 **Guía completa:** Ver [VERCEL_SIMPLE.md](./VERCEL_SIMPLE.md)
+
+### Opción 2: Backend Separado
+
+Si prefieres usar un backend separado:
 
 1. **Desplegar el Backend** (servidor Express):
    - Railway, Render, Heroku, o cualquier servicio Node.js
@@ -82,10 +94,6 @@ Para desplegar en producción, necesitas:
    - Netlify, Vercel, GitHub Pages, etc.
    - Configura la variable de entorno `VITE_API_URL` con la URL completa de tu backend
    - Ejemplo: `VITE_API_URL=https://tu-backend.railway.app/api/chat`
-
-3. **Verifica que funcione**:
-   - El widget del chat debe aparecer en la esquina inferior derecha
-   - Al enviar un mensaje, debe conectarse al backend
 
 📖 **Guía completa de despliegue:** Ver [DEPLOY.md](./DEPLOY.md)
 

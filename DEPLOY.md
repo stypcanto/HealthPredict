@@ -43,14 +43,18 @@ El backend necesita estar desplegado en un servicio que soporte Node.js. Opcione
 5. Despliega
 
 ### Opción 2: Vercel
+📖 **Guía completa y detallada:** Ver [VERCEL_SETUP.md](./VERCEL_SETUP.md)
+
+**Resumen rápido:**
 1. Ve a https://vercel.com
 2. Conecta tu repositorio
 3. Configuración:
    - Framework Preset: Vite
    - Build Command: `npm run build`
    - Output Directory: `dist`
-4. Agrega variable de entorno `VITE_API_URL` con la URL de tu backend
-5. Despliega
+4. **⚠️ IMPORTANTE:** Agrega variable de entorno `VITE_API_URL` con la URL completa de tu backend (ej: `https://tu-backend.railway.app/api/chat`)
+5. **⚠️ IMPORTANTE:** Después de agregar la variable, haz un **Redeploy** (las variables VITE_* se inyectan en tiempo de build)
+6. Despliega
 
 ### Opción 3: GitHub Pages
 1. En tu repositorio, ve a Settings > Pages

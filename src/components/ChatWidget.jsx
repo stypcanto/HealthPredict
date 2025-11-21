@@ -56,6 +56,7 @@ const ChatWidget = () => {
     setIsLoading(true)
 
     try {
+      console.log('📤 Enviando mensaje a:', API_URL)
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
@@ -66,11 +67,16 @@ const ChatWidget = () => {
         }),
       })
 
+      console.log('📥 Respuesta recibida:', response.status, response.statusText)
+
       if (!response.ok) {
-        throw new Error('Error en la respuesta del servidor')
+        const errorText = await response.text()
+        console.error('❌ Error en respuesta:', response.status, errorText)
+        throw new Error(`Error ${response.status}: ${response.statusText}`)
       }
 
       const data = await response.json()
+      console.log('✅ Datos recibidos:', data)
 
       if (data.error) {
         throw new Error(data.error)
@@ -78,15 +84,25 @@ const ChatWidget = () => {
 
       setMessages((prev) => [...prev, { role: 'assistant', content: data.message }])
     } catch (error) {
-      console.error('Error:', error)
+      console.error('❌ Error completo:', error)
+      console.error('🔍 API URL usada:', API_URL)
+      console.error('🔍 Tipo de error:', error.name)
+      console.error('🔍 Mensaje de error:', error.message)
+      
       let errorMessage = 'Lo siento, hubo un error al procesar tu mensaje. '
 
-      if (error.message.includes('API key')) {
-        errorMessage += 'Por favor, verifica que la API key de OpenAI esté configurada correctamente.'
-      } else if (error.message.includes('fetch')) {
-        errorMessage += 'No se pudo conectar con el servidor. Asegúrate de que el servidor backend esté ejecutándose.'
+      if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+        errorMessage += `No se pudo conectar con el servidor backend. `
+        errorMessage += `Verifica que la URL del API esté configurada correctamente (${API_URL}). `
+        errorMessage += `Si estás en producción, asegúrate de configurar VITE_API_URL en Vercel.`
+      } else if (error.message.includes('API key')) {
+        errorMessage += 'Por favor, verifica que la API key de OpenAI esté configurada correctamente en el backend.'
+      } else if (error.message.includes('404')) {
+        errorMessage += `El endpoint no fue encontrado. Verifica que la URL del backend sea correcta (${API_URL}).`
+      } else if (error.message.includes('CORS')) {
+        errorMessage += 'Error de CORS. Verifica que el backend permita requests desde tu dominio.'
       } else {
-        errorMessage += 'Por favor, intenta nuevamente.'
+        errorMessage += `Error: ${error.message}. Por favor, intenta nuevamente.`
       }
 
       setMessages((prev) => [
